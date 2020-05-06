@@ -6,23 +6,24 @@ The settings
 These settings are part of the general user-options, and can only be set when the `Equilibrium` and `Mesh` are first recreated. If they need to be changed, you need to re-create `Equilibrium` and `Mesh`. However, they have slightly different meanings and default values when creating nonorthogonal grids than when creating orthogonal ones
 | | |
 | --- | --- |
-| `xpoint_poloidal_spacing_length` | Sets, in arbitrary normalised units, the grid spacing at the X-point, used to create an orthogonal grid of points when the contours are first created, from which a spacing function (`sfunc_orthogonal`) is defined by interpolation |
-| `target_poloidal_spacing_length` | Sets, in arbitrary normalised units, the grid spacing at the target, used to create an orthogonal grid of points when the contours are first created, from which a spacing function (`sfunc_orthogonal`) is defined by interpolation |
+| Set, in arbitrary normalised units, the grid spacing at the end of a region, used to create an orthogonal grid of points when the contours are first created, from which a spacing function (`sfunc_orthogonal`) is defined by interpolation | |
+| `xpoint_poloidal_spacing_length` | X-point end |
+| `target_poloidal_spacing_length` | target end |
 
 The following settings can be changed, and the grid reconfigured by calling `redistributePoints()` (or using the 'Regrid' button in the GUI), rather than creating a new Mesh object (which is expensive). Note to be doubly sure of the reproducibility of the final grid, it is recommended to use `redistributePoints()` or the 'Regrid' button only for prototyping: once you have finished prototyping, save the final settings to a file and generate the production grid directly from that file.
 | | |
 | --- | --- |
-| spacing at the ends of a region
+| grid spacing for perpendicular or poloidal spacing function at the ends of a region | |
 | `nonorthogonal_xpoint_poloidal_spacing_length` | X-point end |
 | `nonorthogonal_target_poloidal_spacing_length` | wall end |
 | | |
-| ranges near the X-point over which fixed poloidal position changes to orthogonal position | |
+| ranges near the X-point over which fixed perpendicular position changes to orthogonal position | |
 | `nonorthogonal_xpoint_poloidal_spacing_length` | range at the separatrix side of a region, also used as the default for inner and outer sides |
 | `nonorthogonal_xpoint_poloidal_spacing_range_inner` | range at an inner side |
 | `nonorthogonal_xpoint_poloidal_spacing_range_outer` | range at an outer side |
 | | |
 | ranges near the wall over which fixed poloidal position changes to orthogonal position | |
-| `nonorthogonal_target_poloidal_spacing_length` | range at the separatrix side of a region, also used as the default for inner and outer sides |
+| `nonorthogonal_target_poloidal_spacing_length` | range at the separatrix side of a region, also used to set the default for inner and outer sides |
 | `nonorthogonal_target_poloidal_spacing_range_inner` | range at an inner side |
 | `nonorthogonal_target_poloidal_spacing_range_outer` | range at an outer side |
 | |  |
@@ -39,3 +40,4 @@ Comments
 - The parameters `xpoint_poloidal_spacing_length` and `target_poloidal_spacing_length` are used for nonorthogonal grid generation - they control the grid spacing in the initial orthogonal grid which is used to create `sfunc_orthogonal` spacing functions. They have different defaults than when an orthogonal grid is generated, but are not part of the `nonorthogonal_*` family of options because they cannot be changed after the `Equilibrium` and `Mesh` are first created.
 - The default of setting `nonorthogonal_target_poloidal_spacing_length = target_poloidal_spacing_length` is probably a reasonable choice - it means that the spacing of the orthogonal-spacing and poloidal-spacing grids is the same on the targets at the separatrix, which is probably the best choice to combine them consistently.
 - It is probably good to have `nonorthogonal_xpoint_poloidal_spacing_length` somewhat smaller than `xpoint_poloidal_spacing_length` (by default it is a factor 4 smaller). This is because the perpendicular-spaced grid lines have a sharp corner at the separatrix, whereas the orthogonal-spaced contours are smooth, but get much closer to the normal from the X-point as you go radially away from the separatrix. That means if the spacing on the separatrix was the same for the orthogonal and perpendicular grid lines, weighting towards the orthogonal positions would make the curve 'overshoot' the perpendicular-spacing grid line, resulting in a grid line which changes the sign of its curvature several times. Making the `xpoint_poloidal_spacing_length` larger than `nonorthogonal_xpoint_poloidal_spacing_length` allows for less-curved grid lines (if the `range` parameters are adjusted appropriately).
+- The default `combined` spacing method uses uniform poloidal spacing near walls, and uniform perpendicular spacing (perpendicular to a line along the Grad(psi) direction through the X-point) near the X-point.
