@@ -1,0 +1,3 @@
+This page is intended to collect experience and advice for using hypnotoad. Eventually this should be formalised into a user manual.
+
+* When generating double-null grids, if the input equilibrium is not connected you may get strange results around the second X-point if the radial resolution is high enough to see the fact that it is disconnected. The reason is that different code branches are used to set up grids for connected and disconnected equilibria. The 'connected' branch can tolerate small amounts of disconnection and will still produce output for larger amounts, but the output will not be good if the second X-point is more than ~1 grid spacing away from the first separatrix. Instead, set `nx_intersep` to a non-zero value to use the 'disconnected' code branch.
