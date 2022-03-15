@@ -9,3 +9,7 @@ The suggested workflow for grid generation is to first get a low resolution grid
 [Tips for generating non-orthogonal grids](nonorthogonal)
 
 [Reproducible grids for 'production' use](production)
+
+### Developers
+
+[Publishing a release](release)
