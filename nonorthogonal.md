@@ -30,6 +30,11 @@ The following settings can be changed, and the grid reconfigured by calling `red
 | `nonorthogonal_radial_range_power` | gives `p` in `(1-x**p)*range_sep + x**p*range_edge` which is the actual poloidal range used on a contour where `range_sep` is the range on the separatrix, `range_edge` is the range on an inner or outer edge and `x` is proportional to the radial index of the contour, `0` on the separatrix and `1` on the edge |
 | `nonorthogonal_spacing_method` | switches between different spacing methods. The default `"combined"` is described here, the others are mainly useful for debugging as they give access to the methods that are combined in the default one |
 
+Explanation
+-----------
+This sketch attempts to indicate what the 'range' parameters do
+![sketch-nonorthogonal-range](https://user-images.githubusercontent.com/3958036/203790105-112a7d49-245f-46a2-a01b-bbd54b85b219.svg))
+
 Comments
 --------
 - The position of points along separatrices is the same as the 'orthogonal' position, so changes to the ranges do not affect the position of points on the separatrices, which are only affected by `*_spacing_length`
