@@ -33,7 +33,7 @@ The following settings can be changed, and the grid reconfigured by calling `red
 Explanation
 -----------
 This sketch attempts to indicate what the 'range' parameters do
-![sketch-nonorthogonal-range](https://user-images.githubusercontent.com/3958036/203790105-112a7d49-245f-46a2-a01b-bbd54b85b219.svg))
+![sketch-nonorthogonal-range](https://user-images.githubusercontent.com/3958036/203790105-112a7d49-245f-46a2-a01b-bbd54b85b219.svg)
 
 Comments
 --------
